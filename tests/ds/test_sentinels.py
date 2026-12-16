@@ -124,7 +124,6 @@ class TestSentinelDecorator:
 
         assert STATUS_A.PENDING is not STATUS_B.PENDING
 
-
     def test_sentinel_with_callable_members_ignored(self) -> None:
         @sentinel
         class MY_SENTINEL:

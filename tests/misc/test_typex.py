@@ -161,5 +161,6 @@ class TestCastNotNone:
         assert cast_notnone("hello") == "hello"
 
     def test_cast_notnone_with_none(self):
-        assert cast_notnone(None) is None, "cast_notnone does not raise, just casts"
-    
+        assert cast_notnone(None) is None, (
+            "cast_notnone does not raise, just casts"
+        )

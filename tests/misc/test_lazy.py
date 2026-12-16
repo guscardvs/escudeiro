@@ -843,7 +843,7 @@ class TestLazymethodReview:
         # int -> dict cache path, list -> list cache path
         class A:
             @lazymethod
-            def m(self, x: annotation):
+            def m(self, x: annotation):  # pyright: ignore[reportInvalidTypeForm]
                 return repr(x)
 
         a = A()

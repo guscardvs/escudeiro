@@ -90,8 +90,8 @@ class TestEither:
 
     def test_left_bind_and_map(self):
         left = Left("fail")
-        assert left.bind(lambda x: Right(x + 1)) is left
-        assert left.map(lambda x: x + 1) is left
+        assert left.bind(lambda x: Right(x + 1)) is left  # pyright: ignore[reportOperatorIssue]
+        assert left.map(lambda x: x + 1) is left  # pyright: ignore[reportOperatorIssue]
 
     def test_right_bind_and_map(self):
         r = Right(10)
@@ -109,7 +109,7 @@ class TestEither:
     def test_either_base_not_implemented(self):
         e = Either("lvalue")
         with pytest.raises(NotImplementedError):
-            _ = e.bind(lambda x: x)
+            _ = e.bind(lambda x: x)  # pyright: ignore[reportArgumentType]
         with pytest.raises(NotImplementedError):
             _ = e.map(lambda x: x)
 
@@ -123,10 +123,11 @@ class TestAsyncCell:
         loop = asyncio.new_event_loop()
         try:
             future = asyncio.ensure_future(coro(), loop=loop)
-            cell = AsyncCell(future, lambda f: loop.run_until_complete(f))
+            cell = AsyncCell(future, lambda f: loop.run_until_complete(f))  # pyright: ignore[reportArgumentType]
             assert cell.resolve() == 42
         finally:
             loop.close()
+
 
 class TestAsyncMonadHelper:
     def test_wrap_eager_and_lazy(self):
@@ -275,7 +276,7 @@ class TestLazyMonadShortCircuit:
             ran.append(value)
             return Monad.pure(value)
 
-        lazy = LazyMonad(1).bind(lambda _: Nothing).bind(second)
+        lazy = LazyMonad(1).bind(lambda _: Nothing).bind(second)  # pyright: ignore[reportArgumentType]
         assert resolve_lazy(lazy) is Nothing
         assert ran == []
 
@@ -287,12 +288,12 @@ class TestLazyMonadShortCircuit:
             ran.append(value)
             return Monad.pure(value)
 
-        lazy = LazyMonad(1).bind(lambda _: left).bind(second)
+        lazy = LazyMonad(1).bind(lambda _: left).bind(second)  # pyright: ignore[reportArgumentType]
         assert resolve_lazy(lazy) is left
         assert ran == []
 
     def test_map_after_nothing(self):
-        lazy = LazyMonad(1).bind(lambda _: Nothing).map(lambda x: x + 1)
+        lazy = LazyMonad(1).bind(lambda _: Nothing).map(lambda x: x + 1)  # pyright: ignore[reportArgumentType]
         assert resolve_lazy(lazy) is Nothing
 
     def test_happy_chain_unaffected(self):

@@ -577,9 +577,7 @@ class Retry:
     backoff: float = 1  # multiplier for delay
 
     def get_signal(self) -> tuple[type[Exception], ...]:
-        return (
-            self.signal if isinstance(self.signal, tuple) else (self.signal,)
-        )
+        return self.signal if isinstance(self.signal, tuple) else (self.signal,)
 
     def __call__[**P, T](self, func: Callable[P, T]) -> Callable[P, T]:
         """
@@ -921,9 +919,7 @@ class Caster[U, T]:
             default=default,
         )
 
-    optional = (
-        safe  # Alias for safe method for compatibility with maybe_result
-    )
+    optional = safe  # Alias for safe method for compatibility with maybe_result
 
     def safe_cast(
         self,

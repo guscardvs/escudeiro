@@ -121,10 +121,10 @@ def test_update_ref_reports_unresolvable_names(load_module: LoadModule):
 
 def test_get_class_annotations_reads_own_annotations():
     class Base:
-        a: int
+        a: int  # pyright: ignore[reportUninitializedInstanceVariable]
 
     class Child(Base):
-        b: str
+        b: str  # pyright: ignore[reportUninitializedInstanceVariable]
 
     assert get_class_annotations(Base) == {"a": int}
     assert get_class_annotations(Child) == {"b": str}
@@ -162,7 +162,7 @@ def test_deferred_annotations_allow_self_reference(load_module: LoadModule):
 )
 def test_get_class_annotations_forwardref_format_on_314():
     class Node:
-        next: "Node | Missing"  # pyright: ignore[reportUndefinedVariable]  # noqa: F821
+        next: "Node | Missing"  # pyright: ignore[reportUndefinedVariable, reportUninitializedInstanceVariable]  # noqa: F821
 
     assert "next" in get_class_annotations(Node)
 

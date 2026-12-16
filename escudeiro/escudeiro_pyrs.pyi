@@ -345,9 +345,7 @@ class cronjob:
         def next_run(self) -> datetime:
             """Get the next scheduled run time."""
 
-        def __init__(
-            self, expression: str, timezone: tzinfo | str
-        ) -> None:
+        def __init__(self, expression: str, timezone: tzinfo | str) -> None:
             """Initialize with a cron expression and the timezone it is evaluated in.
 
             Args:
@@ -539,7 +537,6 @@ class filetree:
 
         @override
         def __hash__(self) -> int: ...
-
         def add_child(self, node: filetree.FsNode) -> None:
             """
             Add a child node to this directory.

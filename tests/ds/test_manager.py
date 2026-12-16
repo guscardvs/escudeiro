@@ -286,7 +286,7 @@ async def _await(spawned):
 
 async def test_close_resolves_every_spawned_job():
     """A job dequeued but stuck waiting for a slot is not silently dropped."""
-    manager = await TaskManager(close_timeout_seconds=0.1, max_tasks=1).start()
+    manager = await TaskManager(close_timeout_seconds=0.1, max_tasks=1).start()  # pyright: ignore[reportArgumentType]
     running = asyncio.Event()
 
     async def slow():
@@ -318,7 +318,7 @@ async def test_close_resolves_every_spawned_job():
 
 
 async def test_close_cancels_jobs_that_exceed_the_timeout():
-    manager = await TaskManager(close_timeout_seconds=0.1).start()
+    manager = await TaskManager(close_timeout_seconds=0.1).start()  # pyright: ignore[reportArgumentType]
     started = asyncio.Event()
 
     async def forever():

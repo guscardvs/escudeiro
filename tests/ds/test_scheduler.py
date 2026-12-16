@@ -634,7 +634,7 @@ class TestTaskScheduler:
             task = Task(
                 id_="broken",
                 func=lambda: calls.append(1),
-                cron=cast(cronjob.CronExpr, BrokenCron()),
+                cron=cast(cronjob.CronExpr, BrokenCron()),  # pyright: ignore[reportInvalidCast]
                 next_run=timezone.now(),
             )
             scheduler._tasks["broken"] = task

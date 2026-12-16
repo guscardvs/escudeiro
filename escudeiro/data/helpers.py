@@ -33,7 +33,7 @@ def is_squire_defined(instance_or_klass: type | object):
     return hasattr(instance_or_klass, "__squire_attrs__")
 
 
-def validate_type(
+def validate_type[T, **P, R](
     func: Callable[Concatenate[T, P], R],
 ) -> Callable[Concatenate[T, P], R]:
     @wraps(func)
@@ -71,7 +71,7 @@ def squire_method(
     method_name: Literal["parse_dict"], instance: Any, alias: bool
 ) -> Mapping[str, Any]: ...
 @overload
-def squire_method(
+def squire_method[T](
     method_name: Literal["squire_serialize"],
     instance: type[T],
     mapping: Mapping[str, Any],
@@ -79,7 +79,7 @@ def squire_method(
 @overload
 def squire_method(method_name: Literal["hash"], instance: Any) -> int: ...
 @overload
-def squire_method(
+def squire_method[T](
     method_name: Literal["pydantic_validate"], instance: type[T], value: Any
 ) -> T: ...
 @overload

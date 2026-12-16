@@ -823,7 +823,7 @@ async def test_asynclazyfield_reset_can_store_none():
 
     sample = Sample()
     assert await sample.field() == "computed"
-    await Sample.field.reset(sample, None)
+    await Sample.field.reset(sample, None)  # pyright: ignore[reportArgumentType]
     assert await sample.field() is None
     assert calls == 1
     await Sample.field.reset(sample)
