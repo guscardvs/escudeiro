@@ -54,7 +54,7 @@ class PydanticResolverStrategy(FieldResolverStrategy[FieldWrapper]):
     @classmethod
     def iterfield(
         cls,
-        config_class: "type[BaseModel | v1.BaseModel]",
+        config_class: "type[BaseModel | v1.BaseModel]",  # pyright: ignore[reportUndefinedVariable]
     ) -> Generator[FieldWrapper, Any, Any]:
         if sys.version_info < (3, 14) and issubclass(
             config_class, v1.BaseModel
@@ -68,7 +68,8 @@ class PydanticResolverStrategy(FieldResolverStrategy[FieldWrapper]):
 
     @classmethod
     def _as_v1_iterfield(
-        cls, config_class: "type[v1.BaseModel]"
+        cls,
+        config_class: "type[v1.BaseModel]",  # pyright: ignore[reportUndefinedVariable]
     ) -> Generator[FieldWrapper, Any, Any]:
         for field in config_class.__fields__.values():
             field_info = FieldInfo(

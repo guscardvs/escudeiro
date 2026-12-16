@@ -52,7 +52,9 @@ class TaskManager:
             )
 
     @lazyfield
-    def _pending_coro(self) -> asyncio.Queue[tuple[str, Coroutine[Any, Any, Any]]]:
+    def _pending_coro(
+        self,
+    ) -> asyncio.Queue[tuple[str, Coroutine[Any, Any, Any]]]:
         """Queue of (task_id, coroutine) waiting for a slot."""
         return asyncio.Queue()
 
@@ -153,9 +155,7 @@ class TaskManager:
         """Whether ``task_id`` is still waiting for a worker slot."""
         return task_id in self._queued_task_ids
 
-    async def wait_current_snapshot(
-        self, timeout: float | None = None
-    ) -> None:
+    async def wait_current_snapshot(self, timeout: float | None = None) -> None:
         """Wait for every spawn that was accepted before this method was entered.
 
         Only :attr:`_spawn_futures` at the instant of the call is considered:

@@ -6,7 +6,7 @@ authors = [{ name = "Gustavo Cardoso", email = "dev.guscardvs@proton.me" }]
 readme = "README.md"
 requires-python = ">=3.12, <4.0.0"
 dependencies = [
-    "orjson>=3.11.4",
+    "msgspec>=0.19.0,<1.0.0",
     "typing-extensions>=4.14.0",
 ]
 license = "Apache License 2.0"
@@ -17,7 +17,7 @@ github = "https://github.com/guscardvs/escudeiro"
 
 [project.optional-dependencies]
 pydantic = ["pydantic (>=2.0.0, <3.0.0)"]
-msgspec = ["msgspec (>=0.19.0, <1.0.0)"]
+msgspec = [] # kept so `escudeiro[msgspec]` still installs; msgspec is now a core dependency
 sqlalchemy = ["sqlalchemy[asyncio] (>=2.0.0, <3.0.0)"]
 
 [tool.ruff]
@@ -44,6 +44,7 @@ annotated_tag = true
 
 [tool.basedpyright]
 typeCheckingMode = "recommended"
+failOnWarnings = false
 reportAny = false
 reportExplicitAny = false
 reportMissingTypeArgument = false
@@ -55,6 +56,19 @@ reportUnknownMemberType = false
 reportMissingSuperCall = false
 reportIncompatibleVariableOverride = false
 reportUnannotatedClassAttribute = false
+
+# Tests exercise invalid input and unbound/uninitialized names on purpose.
+[[tool.basedpyright.executionEnvironments]]
+root = "tests"
+extraPaths = ["."]
+reportArgumentType = false
+reportCallIssue = false
+reportGeneralTypeIssues = false
+reportInvalidCast = false
+reportInvalidTypeForm = false
+reportOperatorIssue = false
+reportPossiblyUnboundVariable = false
+reportUninitializedInstanceVariable = false
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

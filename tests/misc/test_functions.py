@@ -738,9 +738,7 @@ class TestRetryACall:
         mock.assert_called_once_with(3)
 
     @patch("asyncio.sleep")
-    async def test_retry_does_proper_backoff_as_expected(
-        self, mock: MagicMock
-    ):
+    async def test_retry_does_proper_backoff_as_expected(self, mock: MagicMock):
         retrier = Retry(signal=ValueError, delay=3, backoff=2)
         counter = 0
 
@@ -1157,9 +1155,7 @@ class TestCaster:
         with pytest.raises(ValueError) as exc_info:
             _ = caster(value)
 
-        assert (
-            str(exc_info.value) == "could not convert string to float: 'abc'"
-        )
+        assert str(exc_info.value) == "could not convert string to float: 'abc'"
 
     def test_caster_isinstance_or_cast_success(self):
         class Custom:

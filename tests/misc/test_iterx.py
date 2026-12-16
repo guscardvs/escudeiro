@@ -59,9 +59,7 @@ class TestMovingWindow:
 
 class TestAislice:
     async def test_stop_only(self):
-        result = [
-            x async for x in aislice(async_generator([1, 2, 3, 4, 5]), 3)
-        ]
+        result = [x async for x in aislice(async_generator([1, 2, 3, 4, 5]), 3)]
         assert result == [1, 2, 3]
 
     async def test_start_stop(self):
@@ -102,8 +100,7 @@ class TestAMovingWindow:
 
     async def test_incomplete_final_window(self):
         result = [
-            x
-            async for x in amoving_window(async_generator([1, 2, 3, 4, 5]), 2)
+            x async for x in amoving_window(async_generator([1, 2, 3, 4, 5]), 2)
         ]
         assert result == [[1, 2], [3, 4], [5]]
 
@@ -157,9 +154,7 @@ class TestAfilter:
     async def test_all_filtered(self):
         result = [
             x
-            async for x in afilter(
-                lambda x: x > 10, async_generator([1, 2, 3])
-            )
+            async for x in afilter(lambda x: x > 10, async_generator([1, 2, 3]))
         ]
         assert result == []
 
@@ -209,9 +204,7 @@ class TestAreduce:
 
 class TestAenumerate:
     async def test_default_start(self):
-        result = [
-            x async for x in aenumerate(async_generator(["a", "b", "c"]))
-        ]
+        result = [x async for x in aenumerate(async_generator(["a", "b", "c"]))]
         assert result == [(0, "a"), (1, "b"), (2, "c")]
 
     async def test_custom_start(self):
@@ -296,8 +289,7 @@ class TestAcarrymap:
             return x * 2
 
         result = [
-            x
-            async for x in acarrymap(async_double, async_generator([1, 2, 3]))
+            x async for x in acarrymap(async_double, async_generator([1, 2, 3]))
         ]
         assert result == [(2, 1), (4, 2), (6, 3)]
 
@@ -306,9 +298,7 @@ class TestAcarrymap:
             await asyncio.sleep(0.01)
             return x * 2
 
-        result = [
-            x async for x in acarrymap(async_double, async_generator([]))
-        ]
+        result = [x async for x in acarrymap(async_double, async_generator([]))]
         assert result == []
 
 

@@ -128,6 +128,7 @@ class TestAsyncCell:
         finally:
             loop.close()
 
+
 class TestAsyncMonadHelper:
     def test_wrap_eager_and_lazy(self):
         async def coro(x: int):

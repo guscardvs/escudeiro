@@ -96,7 +96,7 @@ tree.write()
 ## Integrations
 
 - Optional support for [Pydantic](https://pydantic-docs.helpmanual.io/) for data validation and settings management.
-- Optional support for [msgspec](https://msgspec.readthedocs.io/en/latest/) for high-performance serialization/deserialization.
+- Built on [msgspec](https://msgspec.readthedocs.io/en/latest/) for high-performance JSON serialization/deserialization (`escudeiro.contrib.msgspec` adds `SquireStruct`).
 
 Install with:
 

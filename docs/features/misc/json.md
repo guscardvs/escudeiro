@@ -1,12 +1,12 @@
-# JSONX: Fast JSON with orjson
+# JSONX: Fast JSON with msgspec
 
-The `jsonx` module is a lightweight wrapper around [orjson](https://github.com/ijl/orjson) that provides a familiar interface similar to Python's built-in `json` module, but with much better performance. It is designed for drop-in usage in projects that want the speed of orjson with the convenience of the standard library.
+The `jsonx` module is a lightweight wrapper around [msgspec](https://jcristharif.com/msgspec/) that provides a familiar interface similar to Python's built-in `json` module, but with much better performance. It is designed for drop-in usage in projects that want the speed of msgspec with the convenience of the standard library.
 
 ---
 
 ## Why?
 
-Python's built-in `json` module is easy to use but can be slow for large or complex data. `orjson` is one of the fastest JSON libraries for Python, but its API differs from the standard library. The `jsonx` module bridges this gap, offering a nearly identical API to `json` while using `orjson` under the hood.
+Python's built-in `json` module is easy to use but can be slow for large or complex data. `msgspec` is one of the fastest JSON libraries for Python, but its API differs from the standard library. The `jsonx` module bridges this gap, offering a nearly identical API to `json` while using `msgspec` under the hood.
 
 ```python
 import jsonx
@@ -21,8 +21,9 @@ print(s)  # '{"foo":1,"bar":[1,2,3]}'
 ## Features
 
 - **API compatible** with Python's `json` module (`dumps`, `loads`, `dump`, `load`)
-- **Much faster** serialization/deserialization via `orjson`
-- **Supports custom default encoders**
+- **Much faster** serialization/deserialization via `msgspec`
+- **Supports custom default encoders** (`default` maps to msgspec's `enc_hook`)
+- **Natively encodes** `datetime`, `UUID`, `Enum` and dataclasses
 - **Optional pretty-printing (indentation)**
 - **Handles both text and binary file objects**
 
@@ -89,14 +90,14 @@ def dumps(
     val: Any,
     *,
     default: Callable[[Any], Any] | None = None,
-    option: int | None = None,
+    indent: bool = False,
 ) -> str
 ```
 - **Description:** Serialize Python object to a JSON-formatted `str`.
 - **Parameters:**
   - `val`: The object to serialize.
   - `default`: Optional function to handle non-serializable objects.
-  - `option`: Optional orjson option flags (advanced).
+  - `indent`: Pretty-print with 2-space indentation if `True`.
 - **Returns:** JSON string.
 
 ### `loads`
@@ -139,12 +140,13 @@ def load(fdes: BinaryIO | TextIO) -> Any
 
 - Always open files in binary mode (`"wb"`/`"rb"`) for best compatibility.
 - `jsonx` does not support all options of the built-in `json` module (e.g., `sort_keys`).
-- For advanced options, pass `option` to `dumps` using `orjson` flags.
+- Output is compact (no spaces after separators) and non-ASCII text is not escaped.
+- UTC datetimes are encoded with a `Z` suffix.
 
 ---
 
 ## See Also
 
-- [orjson documentation](https://github.com/ijl/orjson)
+- [msgspec documentation](https://jcristharif.com/msgspec/)
 - [Python built-in json](https://docs.python.org/3/library/json.html)
 - [PEP 8: I/O](https://peps.python.org/pep-0008/#input-and-output)
