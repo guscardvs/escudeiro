@@ -32,7 +32,7 @@ def test_dumps_default_hook():
         '{"c":"custom"}'
     )
     with pytest.raises(TypeError):
-        jsonx.dumps({"c": Custom()})
+        _ = jsonx.dumps({"c": Custom()})
 
 
 def test_loads_accepts_str_and_bytes():

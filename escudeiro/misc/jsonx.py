@@ -5,9 +5,13 @@ from typing import Any, BinaryIO, TextIO
 
 import msgspec.json
 
-loads: Callable[[str | bytes | bytearray | memoryview], Any] = (
-    msgspec.json.decode
-)
+
+def loads(s: str | bytes | bytearray | memoryview) -> Any:
+    try:
+        return msgspec.json.decode(s)
+    except msgspec.DecodeError as err:
+        # DecodeError only subclasses ValueError on newer msgspec releases
+        raise ValueError(str(err)) from err
 
 
 def _encode(
