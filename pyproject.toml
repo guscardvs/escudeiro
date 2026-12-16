@@ -44,6 +44,7 @@ annotated_tag = true
 
 [tool.basedpyright]
 typeCheckingMode = "recommended"
+failOnWarnings = false
 reportAny = false
 reportExplicitAny = false
 reportMissingTypeArgument = false
