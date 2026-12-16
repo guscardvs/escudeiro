@@ -137,7 +137,7 @@ def test_path_accepts_pathlib():
     assert (
         URL("https://x.com/a")
         .add(path="b")
-        .path.add(pathlib.PurePosixPath("c/d"))  # pyright: ignore[reportArgumentType]
+        .path.add(pathlib.PurePosixPath("c/d"))
         .encode()
         == "/a/b/c/d"
     )

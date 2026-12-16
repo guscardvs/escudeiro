@@ -1576,7 +1576,7 @@ class TestCasterName:
 
         assert caster.__name__ == "int.join(decimal)"
         assert Caster(caster).__name__ == "int.join(decimal)"
-        assert "bound method" not in Caster(int).or_(Caster(float)).__name__  # pyright: ignore[reportArgumentType]
+        assert "bound method" not in Caster(int).or_(Caster(float)).__name__
 
 
 class TestWalkObjectEdges:

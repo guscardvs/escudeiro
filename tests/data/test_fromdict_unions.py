@@ -135,7 +135,7 @@ def test_private_named_field_round_trips():
         _x: int
         y: int = 2
 
-    assert fromdict(Underscore, {"_x": 1}) == Underscore(x=1)  # pyright: ignore[reportCallIssue]
+    assert fromdict(Underscore, {"_x": 1}) == Underscore(x=1)
 
 
 def test_frozen_class_with_a_default_none_optional_nested_model():

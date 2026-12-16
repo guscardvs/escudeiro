@@ -201,7 +201,7 @@ async def test_cancelled_acquire_returns_the_ticket():
         started.set()
         await asyncio.Event().wait()
 
-    pool = AsyncPool(slow_factory, noop_release, pool_size=2)  # pyright: ignore[reportArgumentType]
+    pool = AsyncPool(slow_factory, noop_release, pool_size=2)
     task = asyncio.create_task(pool.acquire())
     _ = await started.wait()
     _ = task.cancel()

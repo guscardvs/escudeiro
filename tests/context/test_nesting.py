@@ -156,8 +156,8 @@ def test_sync_outermost_exit_rolls_back_on_error(bound: bool):
                 raise RuntimeError
     assert adapter.calls["rollback"] == 1
     assert adapter.calls["commit"] == 0
-    assert client.count == 0  # pyright: ignore[reportPossiblyUnboundVariable]
-    assert client.closed  # pyright: ignore[reportPossiblyUnboundVariable]
+    assert client.count == 0
+    assert client.closed
     assert ctx.stack == 0
 
 
@@ -171,7 +171,7 @@ async def test_async_outermost_exit_rolls_back_on_error(bound: bool):
                 raise RuntimeError
     assert adapter.calls["rollback"] == 1
     assert adapter.calls["commit"] == 0
-    assert client.count == 0  # pyright: ignore[reportPossiblyUnboundVariable]
+    assert client.count == 0
     assert ctx.stack == 0
 
 
@@ -210,7 +210,7 @@ def test_failed_commit_still_releases_client_and_stack(bound: bool):
             pass
     assert ctx.stack == 0
     assert base.stack == 0
-    assert client.closed  # pyright: ignore[reportPossiblyUnboundVariable]
+    assert client.closed
 
 
 def test_atomic_context_types():

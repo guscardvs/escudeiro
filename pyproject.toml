@@ -56,6 +56,19 @@ reportMissingSuperCall = false
 reportIncompatibleVariableOverride = false
 reportUnannotatedClassAttribute = false
 
+# Tests exercise invalid input and unbound/uninitialized names on purpose.
+[[tool.basedpyright.executionEnvironments]]
+root = "tests"
+extraPaths = ["."]
+reportArgumentType = false
+reportCallIssue = false
+reportGeneralTypeIssues = false
+reportInvalidCast = false
+reportInvalidTypeForm = false
+reportOperatorIssue = false
+reportPossiblyUnboundVariable = false
+reportUninitializedInstanceVariable = false
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "module"

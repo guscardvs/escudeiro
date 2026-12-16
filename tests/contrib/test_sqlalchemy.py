@@ -84,7 +84,7 @@ def test_atomic_rolls_back_on_error(sync_adapter: SaAdapter, bound: bool):
         with ctx as conn:
             _ = conn.execute(sa.text("insert into t values (1)"))
             raise RuntimeError
-    assert sync_adapter.is_closed(conn)  # pyright: ignore[reportPossiblyUnboundVariable]
+    assert sync_adapter.is_closed(conn)
     assert _count(sync_adapter) == 0
 
 
@@ -129,7 +129,7 @@ async def test_async_atomic_rolls_back_on_error(
         async with ctx as conn:
             _ = await conn.execute(sa.text("insert into t values (1)"))
             raise RuntimeError
-    assert await async_adapter.is_closed(conn)  # pyright: ignore[reportPossiblyUnboundVariable]
+    assert await async_adapter.is_closed(conn)
     assert await _acount(async_adapter) == 0
 
 

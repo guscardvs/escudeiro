@@ -305,7 +305,7 @@ def test_non_default_after_default_still_fails():
         @data
         class F:
             a: int = 1
-            b: int  # pyright: ignore[reportGeneralTypeIssues]
+            b: int
 
 
 @pytest.mark.parametrize("alias", ["my-x", "1x", "a b", "class", "_"])
