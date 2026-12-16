@@ -1,3 +1,19 @@
+## 0.6.0 (2026-12-16)
+
+### BREAKING CHANGE
+
+- `jsonx.dumps` no longer accepts the orjson-only
+`option` argument; use `indent=True` instead. UTC datetimes are now
+encoded with a `Z` suffix instead of `+00:00`.
+
+### Fix
+
+- **misc**: make jsonx.loads raise ValueError on every msgspec version
+
+### Refactor
+
+- replace orjson with msgspec for JSON handling
+
 ## 0.5.1 (2026-10-24)
 
 ### Fix
