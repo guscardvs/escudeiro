@@ -35,6 +35,11 @@ def test_dumps_default_hook():
         _ = jsonx.dumps({"c": Custom()})
 
 
+def test_dumps_non_str_keys_are_stringified():
+    # orjson raised TypeError here unless OPT_NON_STR_KEYS was set
+    assert jsonx.dumps({1: "a", 2.5: "b"}) == '{"1":"a","2.5":"b"}'
+
+
 def test_loads_accepts_str_and_bytes():
     assert jsonx.loads('{"a":1}') == jsonx.loads(b'{"a":1}') == {"a": 1}
 
